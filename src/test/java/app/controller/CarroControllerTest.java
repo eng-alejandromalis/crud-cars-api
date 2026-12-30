@@ -60,7 +60,7 @@ public class CarroControllerTest {
 
         @Test
         @DisplayName("Deve retornar todas as tarefas")
-        void shouldReturnAllTasks() {
+        void shouldReturnAllCars() {
             ResponseEntity<List<CarroResponse>> response = carroController.findAll();
 
             assertEquals(carros, response.getBody());
@@ -102,7 +102,7 @@ public class CarroControllerTest {
 
         @Test
         @DisplayName("Deve retornar a tarefa")
-        void shouldReturnTaskFindById() {
+        void shouldReturnCarFindById() {
             CarroResponse response = carroController.findById(1L).getBody();
             assertEquals(new CarroResponse(1L,
                     "Uno",
@@ -114,7 +114,7 @@ public class CarroControllerTest {
 
         @Test
         @DisplayName("Deve chamar findById uma única vez")
-        void shouldCallFindByIdce() {
+        void shouldCallFindByIdOnce() {
             carroController.findById(1L);
 
             verify(carroService, times(1)).findById(1L);
@@ -154,7 +154,7 @@ public class CarroControllerTest {
 
         @Test
         @DisplayName("Deve retornar a tarefa criada")
-        void shouldReturnCreatedTask() {
+        void shouldReturnCreatedCar() {
             CarroResponse result = carroController.save(request).getBody();
             assertEquals(response, result);
         }
@@ -200,7 +200,7 @@ public class CarroControllerTest {
 
         @Test
         @DisplayName("Deve retornar a tarefa")
-        void shouldReturnTaskUpdate() {
+        void shouldReturnCarUpdate() {
             CarroResponse update = carroController.update(request, 1L).getBody();
             assertEquals(response, update);
         }
